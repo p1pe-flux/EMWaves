@@ -4,7 +4,7 @@ EMWaves is a React and TypeScript frontend with an optional Electron desktop she
 
 ## Development
 
-Use Node.js 26, which is also used by CI. The package supports Node.js 22.12+, 24, and 26 or later as specified in `package.json`.
+Use Node.js 26, which is also used by CI. The build tools require at least 22.22.2 on Node.js 22 or 24.15.0 on Node.js 24. See `package.json` for the full supported range.
 
 ```sh
 npm ci

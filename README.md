@@ -35,7 +35,7 @@ The [media documentation](docs/media/README.md) explains how they are generated.
 
 ## Run it locally
 
-Use Node.js 26 (the CI version), or a supported Node.js 22.12+ or 24 release, with npm. Run these commands from the repository root:
+Use Node.js 26 (the CI version) with npm. The build tools also support Node.js 22 from 22.22.2 and Node.js 24 from 24.15.0. Run these commands from the repository root:
 
 ```sh
 npm ci
