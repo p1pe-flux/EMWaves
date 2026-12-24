@@ -81,7 +81,7 @@ The browser suite covers Chromium, Firefox, and WebKit, including a relocated bu
 
 ## Contact and suggestions
 
-I'd like to keep improving EMWaves through the experience of the people who use it. If you find a mistake, have a question, or think an explanation could be clearer, please write to **[p1peflux@protonmail.ch](mailto:p1peflux@protonmail.ch)**. Suggestions for improvements and ideas for teaching with it are welcome.
+If you find a mistake, have a question, or think an explanation could be clearer, please write to **[p1peflux@protonmail.ch](mailto:p1peflux@protonmail.ch)**. Suggestions for improvements and ideas for teaching with it are welcome.
 
 You can also [open an issue](https://github.com/p1pe-flux/EMWaves/issues) in this repository.
 
@@ -89,4 +89,4 @@ You can also [open an issue](https://github.com/p1pe-flux/EMWaves/issues) in thi
 
 EMWaves is licensed under the **GNU General Public License v3.0 only** (`GPL-3.0-only`). See [LICENSE](LICENSE).
 
-Copyright © 2026 p1pe-flux and EMWaves contributors.
+Copyright © 2026 p1pe-flux.
