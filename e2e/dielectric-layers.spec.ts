@@ -23,6 +23,45 @@ async function reflection(section: Locator) {
   }));
 }
 
+test('the mobile guide keeps the interface reading across languages and opens the editable laboratory', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#/guides/dielectric-layers');
+  const example = page.locator('.guide-content .dielectric-construction');
+  await expect(example.locator('.ss-step-count')).toHaveText('1 / 6');
+  await expect(page.locator('.parameters-panel')).toHaveCount(0);
+  await completeStep(example, 'Next', 1);
+  await completeStep(example, 'Next', 2);
+  const plane = await coordinate(example);
+  const gamma = await reflection(example);
+  expect(gamma.re).toBeCloseTo(7 / 9, 10);
+
+  await page.getByRole('combobox').selectOption('es');
+  await expect(example.getByRole('button', { name: 'Siguiente' })).toBeEnabled();
+  await expect(example).toHaveAttribute('data-stage', '2');
+  expect(await coordinate(example)).toBe(plane);
+  expect(await reflection(example)).toEqual(gamma);
+  for (let step = 3; step <= 5; step++) {
+    await example.getByRole('button', { name: 'Siguiente' }).press('Enter');
+    await expect(example).toHaveAttribute('data-stage', String(step));
+    await expect(example).toHaveAttribute('aria-busy', 'false');
+  }
+  // The complex result is widest at the last step, particularly at the layout breakpoint.
+  for (const width of [320, 601, 701, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.evaluate(() => document.fonts.ready);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    const overflows = await page.locator('.guide-content .formula--display').evaluateAll(formulas => formulas
+      .filter(element => element.scrollWidth > element.clientWidth + 1)
+      .map(element => element.querySelector('annotation')?.textContent));
+    expect(overflows, 'Displayed equations must fit the guide at ' + width + 'px.').toEqual([]);
+  }
+
+  await page.getByRole('link', { name: 'Abrir laboratorio', exact: true }).click();
+  await expect(page).toHaveURL(/#\/labs\/dielectric-layers$/);
+  await expect(page.locator('.parameters-panel').getByRole('spinbutton')).toHaveCount(4);
+});
+
 test('the exercise changes reference at a fixed interface and retraces it on Previous', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(route);

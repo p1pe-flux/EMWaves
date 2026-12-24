@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { LabLanding } from './components/LabLanding';
-import { guideForLaboratory } from './content/guides';
+import { dielectricLayersGuide, guideForLaboratory } from './content/guides';
 import { useI18n } from './i18n';
 import { RouteErrorBoundary } from './components/RouteErrorBoundary';
 
@@ -18,6 +18,7 @@ const SeriesStubGuidePage = lazy(() => import('./components/LabGuides').then((mo
 const LCMatchingGuidePage = lazy(() => import('./components/LabGuides').then((module) => ({ default: module.LCMatchingGuidePage })));
 const QuarterWaveGuidePage = lazy(() => import('./components/LabGuides').then((module) => ({ default: module.QuarterWaveGuidePage })));
 const DoubleStubGuidePage = lazy(() => import('./components/LabGuides').then((module) => ({ default: module.DoubleStubGuidePage })));
+const DielectricLayersGuidePage = lazy(() => import('./components/LabGuides').then((module) => ({ default: module.DielectricLayersGuidePage })));
 
 const laboratories = {
   'smith-introduction': SmithIntroduction,
@@ -37,6 +38,7 @@ const guidePages = {
   'lc-matching-guide': LCMatchingGuidePage,
   'quarter-wave-guide': QuarterWaveGuidePage,
   'double-stub-guide': DoubleStubGuidePage,
+  'dielectric-layers-guide': DielectricLayersGuidePage,
 };
 
 type Page = keyof typeof laboratories | keyof typeof guidePages | 'laboratories';
@@ -61,6 +63,7 @@ const pageTitles: Record<Page, readonly [string, string]> = {
   'lc-matching-guide': ['LC Matching Guide', 'Guía de adaptación con L y C'],
   'quarter-wave-guide': ['Quarter-Wave Transformer Guide', 'Guía del transformador de cuarto de onda'],
   'double-stub-guide': ['Double-Stub Matching Guide', 'Guía de adaptación con dos stubs'],
+  'dielectric-layers-guide': ['Two dielectric layers guide', 'Guía de dos capas dieléctricas'],
 };
 
 const routes: Record<Exclude<Page, 'laboratories'>, string> = {
@@ -70,7 +73,7 @@ const routes: Record<Exclude<Page, 'laboratories'>, string> = {
   'lc-matching': '#/labs/lc-matching',
   'quarter-wave': '#/labs/quarter-wave-transformer',
   'double-stub': '#/labs/double-stub-matching',
-  'dielectric-layers': '#/labs/dielectric-layers',
+  'dielectric-layers': dielectricLayersGuide.labHref,
   guides: '#/guides',
   'smith-guide': '#/guides/introduction-to-smith-chart',
   'single-stub-guide': '#/guides/single-stub-matching',
@@ -78,6 +81,7 @@ const routes: Record<Exclude<Page, 'laboratories'>, string> = {
   'lc-matching-guide': '#/guides/lc-matching',
   'quarter-wave-guide': '#/guides/quarter-wave-transformer',
   'double-stub-guide': '#/guides/double-stub-matching',
+  'dielectric-layers-guide': dielectricLayersGuide.href,
 };
 
 export function pageForHash(hash: string): Page {

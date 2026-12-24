@@ -7,6 +7,7 @@
 .landing-lab-card { display: grid; grid-template-columns: 25px minmax(0, 1fr) 112px; align-items: center; column-gap: 15px; row-gap: 10px; min-width: 0; min-height: 133px; padding: 24px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); }
 .landing-lab-number { grid-column: 1; grid-row: 1 / 3; align-self: center; color: #78847b; font-size: 10px; font-variant-numeric: tabular-nums; }
 .landing-lab-card h2 { grid-column: 2; grid-row: 1; align-self: end; margin: 0; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.24; letter-spacing: -.45px; }
+.landing-lab-card:not(:has(.landing-card-actions)) h2 { grid-row: 1 / 3; align-self: center; }
 .landing-lab-link { display: inline-flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; transition: color 180ms; }
 .landing-lab-link > span { min-width: 0; }
 .landing-lab-link > svg { width: 17px; height: 17px; flex: 0 0 17px; stroke: currentColor; stroke-width: 1.4; opacity: .45; transition: transform 180ms, opacity 180ms; }
@@ -38,6 +39,8 @@
 .landing-schematic__stub { stroke: #668ca8; stroke-width: 1.4; }
 .landing-schematic__junction { fill: #668ca8; }
 .landing-schematic__section { stroke: #668ca8; stroke-width: 3; }
+.landing-schematic__layer--2 { fill: #d9e7de; }
+.landing-schematic__layer--3 { fill: #dce6ed; }
 .landing-schematic__measure { stroke: #afbeb0; stroke-width: .8; }
 .landing-schematic__math { fill: #668ca8; font-family: "Lab Serif", Georgia, serif; font-size: 14px; }
 .landing-schematic__label { fill: #7e9180; font-family: "Inter", "Aptos", "Segoe UI", system-ui, sans-serif; font-size: 7px; letter-spacing: 1.3px; }
@@ -53,6 +56,7 @@
   .landing-lab-card:nth-child(4) { animation-delay: 90ms; }
   .landing-lab-card:nth-child(5) { animation-delay: 120ms; }
   .landing-lab-card:nth-child(6) { animation-delay: 150ms; }
+  .landing-lab-card:nth-child(7) { animation-delay: 180ms; }
 }
 @media (max-width: 1050px) {
   .landing-labs { column-gap: 28px; }

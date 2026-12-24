@@ -1,15 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Response } from '@playwright/test';
 import { gzipSync } from 'node:zlib';
-
-const laboratories = [
-  ['introduction-to-smith-chart', 'Introduction to Smith Chart', 'Introducción al diagrama de Smith'],
-  ['single-stub-matching', 'Single-Stub Matching', 'Adaptación con un stub'],
-  ['series-stub-matching', 'Series-Stub Matching', 'Adaptación con un stub en serie'],
-  ['lc-matching', 'LC Matching', 'Adaptación con L y C'],
-  ['quarter-wave-transformer', 'Quarter-Wave Transformer', 'Transformador de cuarto de onda'],
-  ['double-stub-matching', 'Double-Stub Matching', 'Adaptación con dos stubs'],
-] as const;
+import { laboratories } from './laboratories';
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('emwaves.locale', 'es'));
@@ -21,11 +13,11 @@ test('catalogue defers interactive code and stays within its JavaScript budget',
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Laboratorios', exact: true })).toBeVisible();
   await page.waitForLoadState('networkidle');
-  expect(scripts.map((response) => response.url()).join('\n')).not.toMatch(/SmithGuidePage-|SmithChart-|Matching-/);
+  expect(scripts.map((response) => response.url()).join('\n')).not.toMatch(/SmithGuidePage-|SmithChart-|Matching-|DielectricLayers(?:Guide)?-/);
   const sizes = await Promise.all(scripts.map(async (response) => gzipSync(await response.body()).byteLength));
   expect(sizes.reduce((total, size) => total + size, 0)).toBeLessThan(100_000);
-  await expect(page.locator('.landing-lab-card')).toHaveCount(6);
-  await expect(page.locator('.landing-read-guide')).toHaveCount(6);
+  await expect(page.locator('.landing-lab-card')).toHaveCount(laboratories.length);
+  await expect(page.locator('.landing-read-guide')).toHaveCount(laboratories.length);
   await expect(page.locator('nav.main-nav a[href="#/guides"]')).toHaveCount(0);
   await page.locator('.landing-read-guide[href="#/guides/introduction-to-smith-chart"]').click();
   await expect(page.getByRole('heading', { level: 1, name: 'Introducción al diagrama de Smith' })).toBeVisible();
@@ -52,7 +44,7 @@ for (const locale of ['es', 'en'] as const) {
       await expect(navigation.getByRole('link')).toHaveCount(1);
       await expect(navigation.getByRole('link', { name: catalogName, exact: true })).toHaveAttribute('href', '#/');
       await expect(page.locator('a[href="#/guides"]')).toHaveCount(0);
-      await expect(page.locator('.landing-read-guide')).toHaveCount(6);
+      await expect(page.locator('.landing-read-guide')).toHaveCount(laboratories.length);
       for (const [slug] of laboratories) {
         await expect(page.locator(`.landing-lab-card:has(.landing-lab-link[href="#/labs/${slug}"]) .landing-read-guide`)).toHaveAttribute('href', '#/guides/' + slug);
       }
@@ -61,7 +53,7 @@ for (const locale of ['es', 'en'] as const) {
         await page.screenshot({ path: viewport.width === 1440 ? 'test-results/navigation/catalog-es.png' : 'test-results/navigation/catalog-es-mobile.png', fullPage: true, animations: 'disabled' });
       }
 
-      // All six guide routes are exercised on desktop; Smith and LC also
+      // All guide routes are exercised on desktop; Smith and LC also
       // exercise the same entry points with the mobile navigation layout.
       const targets = viewport.width === 1440 ? laboratories : [laboratories[0], laboratories[3]];
       for (const [slug, english, spanish] of targets) {
@@ -76,7 +68,7 @@ for (const locale of ['es', 'en'] as const) {
         await expect(guideBack).toHaveAccessibleName(backName);
         await expect(guideBack).toHaveAttribute('href', '#/');
         await guideBack.click();
-        await expect(page.locator('.landing-lab-card')).toHaveCount(6);
+        await expect(page.locator('.landing-lab-card')).toHaveCount(laboratories.length);
 
         await page.locator(`.landing-lab-link[href="#/labs/${slug}"]`).click();
         await expect(page.getByRole('heading', { name: title, level: 1, exact: true })).toBeVisible();
@@ -103,7 +95,7 @@ for (const locale of ['es', 'en'] as const) {
 
     await page.goto('/#/guides');
     await page.getByRole('combobox').selectOption(locale);
-    await expect(page.locator('.guide-entry')).toHaveCount(6);
+    await expect(page.locator('.guide-entry')).toHaveCount(laboratories.length);
     await expect(page.locator('nav.main-nav a[href="#/guides"]')).toHaveCount(0);
     expect(errors).toEqual([]);
     await expect(page.locator('.formula--error, .katex-error')).toHaveCount(0);

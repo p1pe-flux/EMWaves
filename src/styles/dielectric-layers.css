@@ -41,6 +41,21 @@
   font-size: 14px;
 }
 
+/* Reserve room for the complex reading before the first rotation starts. */
+.dielectric-guide .dielectric-readings { flex: 1 1 330px; }
+
+@media (min-width: 601px) and (max-width: 700px) {
+  .ss-guide.dielectric-guide .dielectric-construction .ss-construction__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .ss-guide.dielectric-guide .dielectric-construction .ss-construction__chart { max-width: 430px; }
+}
+
+@media (max-width: 359px) {
+  body:has(.dielectric-guide) { min-width: 0; }
+}
+
 @media (max-width: 900px) {
   .dielectric-layout .parameters-panel {
     display: grid;

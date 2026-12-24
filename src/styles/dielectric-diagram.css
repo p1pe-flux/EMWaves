@@ -8,6 +8,7 @@
 }
 
 .dielectric-diagram text { fill: currentColor; }
+.dielectric-diagram--concept { max-width: 560px; margin: 28px auto; }
 .dielectric-diagram__incident { font-size: 14px; }
 .dielectric-diagram__arrow { fill: none; stroke: currentColor; stroke-width: 1.8; }
 .dielectric-diagram__air { fill: var(--surface); }

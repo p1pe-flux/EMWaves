@@ -6,7 +6,7 @@ As a teaching assistant, I started EMWaves to help students visualize transmissi
 
 That is the idea behind this project: give students a way to follow a calculation, see what each step means, and explore how changing the parameters affects the result. I hope it helps make these topics easier to understand and gives students another way to work through them outside the classroom.
 
-**EMWaves 1.1.0** includes six laboratories and six guides in English and Spanish. Desktop downloads are available from [GitHub Releases](https://github.com/p1pe-flux/EMWaves/releases).
+The development version includes seven laboratories, each with a guide in English and Spanish. Desktop downloads for released versions are available from [GitHub Releases](https://github.com/p1pe-flux/EMWaves/releases).
 
 ## How it works
 
@@ -17,6 +17,8 @@ The matching constructions start paused. **Next** animates one step, **Previous*
 The guides explain the reasoning and include interactive worked examples. Open each guide from its laboratory card on the home page or through **Read guide** inside the laboratory.
 
 The models use ideal, lossless transmission lines and reactive components. Matching is calculated at a chosen design frequency.
+
+In **Two dielectric layers**, calculate the reflection of a normally incident plane wave from two lossless layers surrounded by free space. Work from the exit face back to the entrance. The Smith chart tracks how the input impedance changes within each layer and how the same physical impedance reads against a new reference at an interface.
 
 The five matching laboratories automatically show a frequency-response plot for valid matching networks. Set the design frequency and frequency range to compare the input reflection magnitude of the calculated solutions. A numerical readout lets you inspect the reflection at any frequency within the sweep. The sweep keeps the complex load, physical line lengths, characteristic impedances, and L/C values fixed, with nondispersive lines.
 

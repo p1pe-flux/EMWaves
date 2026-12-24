@@ -18,7 +18,7 @@ The application name is **EMWaves** in the window, desktop metadata, menus, and 
 
 ## Browser and native checks
 
-The browser suite runs the desktop interactions in Chromium, Firefox, and WebKit, plus a narrow mobile viewport in Chromium. It checks a production build served from a subdirectory, local assets across all twelve laboratory/guide routes, denied browser storage, and unavailable optional observation/font APIs. WebKit testing is useful engine coverage; it does not establish behavior on every Safari or iOS release. Use a modern browser compatible with [Vite's build target](https://vite.dev/guide/build#browser-compatibility).
+The browser suite runs the desktop interactions in Chromium, Firefox, and WebKit, plus a narrow mobile viewport in Chromium. It checks a production build served from a subdirectory, local assets across all fourteen laboratory/guide routes, denied browser storage, and unavailable optional observation/font APIs. WebKit testing is useful engine coverage; it does not establish behavior on every Safari or iOS release. Use a modern browser compatible with [Vite's build target](https://vite.dev/guide/build#browser-compatibility).
 
 CI defines a Linux x64 application job and native desktop jobs for Windows x64/ARM64, macOS Intel/Apple Silicon, and Linux ARM64. Those jobs run unit/tooling checks, launch the production Electron entry, and verify the native application archive. The runner labels are selected from [GitHub's supported runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners). Newly configured jobs must run successfully before being described as validated.
 

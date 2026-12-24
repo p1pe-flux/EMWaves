@@ -42,8 +42,15 @@ export const doubleStubGuide = {
   labHref: '#/labs/double-stub-matching',
 } as const;
 
+export const dielectricLayersGuide = {
+  title: 'Two dielectric layers',
+  titleEs: 'Dos capas dieléctricas',
+  href: '#/guides/dielectric-layers',
+  labHref: '#/labs/dielectric-layers',
+} as const;
+
 export const laboratoryGuides = [
-  smithGuide, singleStubGuide, seriesStubGuide, lcMatchingGuide, quarterWaveGuide, doubleStubGuide,
+  smithGuide, singleStubGuide, seriesStubGuide, lcMatchingGuide, quarterWaveGuide, doubleStubGuide, dielectricLayersGuide,
 ] as const;
 
 export function guideForLaboratory(labHref: string) {

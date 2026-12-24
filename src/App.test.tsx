@@ -78,7 +78,7 @@ describe('laboratory landing page', () => {
     expect(html).not.toContain('formula--error');
   });
 
-  it('offers all six implemented laboratories with direct routes', async () => {
+  it('offers all implemented laboratories with direct routes', async () => {
     const html = await renderComplete(<App />);
     expect(html).toContain('Double-Stub Matching');
     expect(html).not.toContain('Coming soon');
@@ -90,7 +90,9 @@ describe('laboratory landing page', () => {
       'href="#/labs/lc-matching"',
       'href="#/labs/quarter-wave-transformer"',
       'href="#/labs/double-stub-matching"',
+      'href="#/labs/dielectric-layers"',
     ]);
+    expect(html).toContain('href="#/guides/dielectric-layers"');
   });
 
   it('offers the single-stub laboratory and its guide', async () => {
@@ -143,6 +145,7 @@ describe('application language selection', () => {
     expect(html).toContain('Adaptación con L y C');
     expect(html).toContain('Transformador de cuarto de onda');
     expect(html).toContain('Adaptación con dos stubs');
+    expect(html).toContain('Dos capas dieléctricas');
     expect(html).toContain('Abrir laboratorio');
     expect(html).toContain('Leer guía');
     expect(html).toContain('aria-label="Navegación principal"');
@@ -174,6 +177,7 @@ describe('application language selection', () => {
     expect(index).toContain('>Guías</h1>');
     expect(index).toContain('Adaptación con un stub');
     expect(index).toContain('Transformador de cuarto de onda');
+    expect(index).toContain('Dos capas dieléctricas');
     expect(full).toContain('Todos los laboratorios');
     expect(full).toMatch(/<a class="guide-back" href="#\/">/);
     expect(full).not.toContain('href="#/guides"');
@@ -222,7 +226,7 @@ describe('single-stub navigation and guide', () => {
 
   it('lists all available guides with their laboratory links', async () => {
     const html = await renderComplete(<GuidesLanding />);
-    expect(html.match(/class="guide-entry"/g)).toHaveLength(6);
+    expect(html.match(/class="guide-entry"/g)).toHaveLength(7);
     expect(html).toContain('Introduction to Smith Chart');
     expect(html).toContain('Single-Stub Matching');
     expect(html).toContain('Series-Stub Matching');
@@ -238,6 +242,8 @@ describe('single-stub navigation and guide', () => {
     expect(html).toContain('href="#/labs/quarter-wave-transformer"');
     expect(html).toContain('href="#/guides/double-stub-matching"');
     expect(html).toContain('href="#/labs/double-stub-matching"');
+    expect(html).toContain('href="#/guides/dielectric-layers"');
+    expect(html).toContain('href="#/labs/dielectric-layers"');
   });
 
   it('opens the complete worked example with its accessible contents and direct laboratory link', async () => {
@@ -368,6 +374,28 @@ describe('quarter-wave navigation and guide', () => {
 
 describe('complete bilingual route inventory', () => {
   it.each([
+    ['en', 'Two dielectric layers'],
+    ['es', 'Dos capas dieléctricas'],
+  ] as const)('connects the dielectric layers laboratory to its complete guide in %s', async (locale, title) => {
+    vi.stubGlobal('window', { location: { hash: '#/labs/dielectric-layers' } });
+    const html = await renderComplete(<I18nProvider initialLocale={locale}><App /></I18nProvider>);
+    expect(html).toContain('<h1>' + title + '</h1>');
+    expectFullGuideLink(html, '#/guides/dielectric-layers', locale === 'es' ? 'Leer guía' : 'Read guide');
+
+    vi.stubGlobal('window', { location: { hash: '#/guides/dielectric-layers' } });
+    const guide = await renderComplete(<I18nProvider initialLocale={locale}><App /></I18nProvider>);
+    expectLaboratoryNavigation(guide);
+    expect(guide).toContain('>' + title + '</h1>');
+    expect(guide).toContain('href="#/labs/dielectric-layers"');
+    expect(guide).toContain('dielectric-construction');
+    const deduction = guide.slice(guide.indexOf('class="guide-content"'), guide.indexOf('dielectric-construction'));
+    expect(deduction).toContain('<svg');
+    expect(deduction).toContain('formula--display');
+    expect(guide).toContain('data-chart-marker="dielectric-reading"');
+    expect(guide).not.toMatch(/parameters-panel|formula--error|katex-error|NaN/);
+  });
+
+  it.each([
     ['#/labs/dielectric-layers', 'dielectric-layers'],
     ['#/guides', 'guides'],
     ['#/guides/introduction-to-smith-chart', 'smith-guide'],
@@ -376,6 +404,7 @@ describe('complete bilingual route inventory', () => {
     ['#/guides/lc-matching', 'lc-matching-guide'],
     ['#/guides/quarter-wave-transformer', 'quarter-wave-guide'],
     ['#/guides/double-stub-matching', 'double-stub-guide'],
+    ['#/guides/dielectric-layers', 'dielectric-layers-guide'],
   ])('keeps %s available, including a trailing slash', (hash, page) => {
     expect(pageForHash(hash)).toBe(page);
     expect(pageForHash(hash + '/')).toBe(page);
