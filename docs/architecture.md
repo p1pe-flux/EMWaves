@@ -1,6 +1,6 @@
 # Frontend architecture
 
-EMWaves is a browser application built with React, TypeScript, and Vite. The same production frontend runs inside an optional Electron desktop shell. Electrical calculations are shared by the six laboratories and their guides.
+EMWaves is a browser application built with React, TypeScript, and Vite. The same production frontend runs inside an optional Electron desktop shell. Electrical calculations are shared by the seven laboratories and their guides.
 
 ## Application and routes
 
@@ -12,7 +12,7 @@ Each laboratory in `src/labs/` owns its parameter state and computes a model res
 
 ## Electrical models
 
-`src/domain/` contains pure calculations for transmission lines, single and double stubs, series stubs, quarter-wave transformers, and lumped reactive networks. `src/math/` supplies complex arithmetic, number formatting, and shared notation.
+`src/domain/` contains pure calculations for transmission lines, single and double stubs, series stubs, quarter-wave transformers, lumped reactive networks, and dielectric layers. `src/math/` supplies complex arithmetic, number formatting, and shared notation.
 
 Models distinguish invalid inputs, discrete solutions, continuous families, already-matched loads, and unmatchable loads where those states apply. They describe ideal lossless lines and reactive components at one design frequency. Components consume those states rather than reproducing the solver's calculations in JSX or translation code.
 

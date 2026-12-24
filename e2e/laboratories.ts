@@ -1,3 +1,13 @@
+export const laboratories = [
+  ['introduction-to-smith-chart', 'Introduction to Smith Chart', 'Introducción al diagrama de Smith'],
+  ['single-stub-matching', 'Single-Stub Matching', 'Adaptación con un stub'],
+  ['series-stub-matching', 'Series-Stub Matching', 'Adaptación con un stub en serie'],
+  ['lc-matching', 'LC Matching', 'Adaptación con L y C'],
+  ['quarter-wave-transformer', 'Quarter-Wave Transformer', 'Transformador de cuarto de onda'],
+  ['double-stub-matching', 'Double-Stub Matching', 'Adaptación con dos stubs'],
+  ['dielectric-layers', 'Two dielectric layers', 'Dos capas dieléctricas'],
+] as const;
+
 export const matchingLabs = [
   ['single-stub-matching', 'Adaptación con un stub', 'ss'],
   ['series-stub-matching', 'Adaptación con un stub en serie', 'series'],
@@ -7,8 +17,6 @@ export const matchingLabs = [
 ] as const;
 
 export const allRoutes = [
-  ['#/labs/introduction-to-smith-chart', 'Introducción al diagrama de Smith'],
-  ...matchingLabs.map(([route, title]) => ['#/labs/' + route, title]),
-  ['#/guides/introduction-to-smith-chart', 'Introducción al diagrama de Smith'],
-  ...matchingLabs.map(([route, title]) => ['#/guides/' + route, title]),
+  ...laboratories.map(([slug, , title]) => ['#/labs/' + slug, title]),
+  ...laboratories.map(([slug, , title]) => ['#/guides/' + slug, title]),
 ] as const;

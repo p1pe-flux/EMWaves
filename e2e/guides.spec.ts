@@ -1,17 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { expectGuideLessonsExpanded } from './lesson-layout';
-
-const guides = [
-  ['introduction-to-smith-chart', 'Introduction to Smith Chart', 'Introducción al diagrama de Smith'],
-  ['single-stub-matching', 'Single-Stub Matching', 'Adaptación con un stub'],
-  ['series-stub-matching', 'Series-Stub Matching', 'Adaptación con un stub en serie'],
-  ['lc-matching', 'LC Matching', 'Adaptación con L y C'],
-  ['quarter-wave-transformer', 'Quarter-Wave Transformer', 'Transformador de cuarto de onda'],
-  ['double-stub-matching', 'Double-Stub Matching', 'Adaptación con dos stubs'],
-] as const;
+import { laboratories } from './laboratories';
 
 for (const locale of ['en', 'es'] as const) {
-  for (const [slug, english, spanish] of guides) {
+  for (const [slug, english, spanish] of laboratories) {
     test(`${slug} retains its full ${locale} guide and direct laboratory link`, async ({ page }) => {
       const errors: string[] = [];
       page.on('pageerror', (error) => errors.push(error.message));
@@ -42,8 +34,8 @@ for (const locale of ['en', 'es'] as const) {
       const back = page.getByRole('link', { name: locale === 'es' ? 'Todos los laboratorios' : 'All laboratories', exact: true });
       await expect(back).toHaveAttribute('href', '#/');
       await back.click();
-      await expect(page.locator('.landing-lab-card')).toHaveCount(6);
-      await expect(page.locator('.landing-read-guide')).toHaveCount(6);
+      await expect(page.locator('.landing-lab-card')).toHaveCount(laboratories.length);
+      await expect(page.locator('.landing-read-guide')).toHaveCount(laboratories.length);
       expect(errors).toEqual([]);
     });
   }

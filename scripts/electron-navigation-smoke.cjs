@@ -33,6 +33,24 @@ async function waitFor(condition, description) {
   throw new Error(`Timed out: ${description}`);
 }
 
+async function checkGuideLinks(contents, label) {
+  const cards = await contents.executeJavaScript(`Array.from(document.querySelectorAll('.landing-lab-card'), card => ({
+    lab: card.querySelector('.landing-lab-link')?.getAttribute('href'),
+    guides: Array.from(card.querySelectorAll('.landing-read-guide'), link => ({
+      href: link.getAttribute('href'), label: link.textContent.trim()
+    }))
+  }))`);
+  const slugs = [
+    'introduction-to-smith-chart', 'single-stub-matching', 'series-stub-matching',
+    'lc-matching', 'quarter-wave-transformer', 'double-stub-matching', 'dielectric-layers',
+  ];
+  assert.deepEqual(cards, slugs.map(slug => ({
+    lab: '#/labs/' + slug,
+    guides: [{ href: '#/guides/' + slug, label }],
+  })), 'Each laboratory card must link to its own guide in the selected language');
+  return cards.length;
+}
+
 app.whenReady().then(async () => {
   let stage = 'production frontend';
   try {
@@ -58,14 +76,14 @@ app.whenReady().then(async () => {
     assert.equal(await contents.executeJavaScript('Notification.requestPermission()'), 'denied', 'Permission requests must also stay denied');
     stage = 'guide and language navigation';
     await waitFor(() => contents.executeJavaScript('Boolean(document.querySelector(\'.landing-read-guide[href="#/guides/introduction-to-smith-chart"]\'))'), 'catalogue guide links');
-    assert.equal(await contents.executeJavaScript('document.querySelectorAll(".landing-read-guide").length'), 6, 'All six guides must remain available from their laboratory cards');
+    const guideCount = await checkGuideLinks(contents, 'Read guide');
     assert.equal(await contents.executeJavaScript('document.querySelectorAll(".main-nav a").length'), 1, 'The header provides a single laboratory navigation link');
     assert.equal(await contents.executeJavaScript('Boolean(document.querySelector(\'.main-nav a[href="#/guides"]\'))'), false, 'The removed Guides tab must not return');
     assert.equal(await contents.executeJavaScript('Boolean(document.querySelector("#app-language option[value=en]")) && Boolean(document.querySelector("#app-language option[value=es]"))'), true, 'Both interface languages must remain available');
     assert.equal(await contents.executeJavaScript('document.querySelector("#app-language").value'), 'en', 'A fresh profile defaults to English');
     await contents.executeJavaScript('(() => { const select = document.querySelector("#app-language"); select.value = "es"; select.dispatchEvent(new Event("change", { bubbles: true })); })()');
     await waitFor(() => contents.executeJavaScript('document.documentElement.lang === "es"'), 'Spanish interface');
-    assert.equal(await contents.executeJavaScript('document.querySelectorAll(".landing-read-guide").length'), 6);
+    await checkGuideLinks(contents, 'Leer guía');
     await contents.executeJavaScript('(() => { const select = document.querySelector("#app-language"); select.value = "en"; select.dispatchEvent(new Event("change", { bubbles: true })); })()');
     await waitFor(() => contents.executeJavaScript('document.documentElement.lang === "en"'), 'English interface');
     await contents.executeJavaScript('document.querySelector(\'.landing-read-guide[href="#/guides/introduction-to-smith-chart"]\').click()');
@@ -94,7 +112,7 @@ app.whenReady().then(async () => {
     const screenshot = path.join(outputDirectory, 'native-guide.png');
     const { image, viewport } = await captureSmokePage(window);
     await writeFile(screenshot, image.toPNG());
-    console.log(JSON.stringify({ productionEntryLoaded: true, electron: process.versions.electron, platform: process.platform, architecture: process.arch, sandboxVerified: true, permissionChecksDenied: permissionStates.map(([permission]) => permission), permissionRequestDenied: true, guideCount: 6, defaultLocale: 'en', interfaceLanguages: ['en', 'es'], languageSwitchVerified: true, citationDelegations: opened.length, unknownNavigationBlocked: true, screenshot: path.relative(path.join(__dirname, '..'), screenshot), screenshotViewport: viewport, externalBrowserActuallyLaunched: false }, null, 2));
+    console.log(JSON.stringify({ productionEntryLoaded: true, electron: process.versions.electron, platform: process.platform, architecture: process.arch, sandboxVerified: true, permissionChecksDenied: permissionStates.map(([permission]) => permission), permissionRequestDenied: true, guideCount, defaultLocale: 'en', interfaceLanguages: ['en', 'es'], languageSwitchVerified: true, citationDelegations: opened.length, unknownNavigationBlocked: true, screenshot: path.relative(path.join(__dirname, '..'), screenshot), screenshotViewport: viewport, externalBrowserActuallyLaunched: false }, null, 2));
     app.exit(0);
   } catch (error) {
     console.error(`[desktop smoke] Failed during ${stage}:`, error);

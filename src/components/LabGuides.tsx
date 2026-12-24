@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import type { ReactNode } from 'react';
-import { doubleStubGuide, laboratoryGuides, lcMatchingGuide, quarterWaveGuide, seriesStubGuide, singleStubGuide } from '../content/guides';
+import { dielectricLayersGuide, doubleStubGuide, laboratoryGuides, lcMatchingGuide, quarterWaveGuide, seriesStubGuide, singleStubGuide } from '../content/guides';
 import type { GuideMetadata } from '../content/guides';
 import { useI18n } from '../i18n';
 import '../styles/guides.css';
@@ -10,6 +10,7 @@ const SeriesStubGuideContent = lazy(() => import('./SeriesStubGuide').then(modul
 const LCMatchingGuideContent = lazy(() => import('./LCMatchingGuide').then(module => ({ default: module.LCMatchingGuideContent })));
 const QuarterWaveGuideContent = lazy(() => import('./QuarterWaveGuide').then(module => ({ default: module.QuarterWaveGuideContent })));
 const DoubleStubGuideContent = lazy(() => import('./DoubleStubGuide').then(module => ({ default: module.DoubleStubGuideContent })));
+const DielectricLayersGuideContent = lazy(() => import('./DielectricLayersGuide').then(module => ({ default: module.DielectricLayersGuideContent })));
 
 function LinkArrow() {
   return <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10H16M11 5L16 10L11 15" /></svg>;
@@ -68,4 +69,8 @@ export function QuarterWaveGuidePage() {
 
 export function DoubleStubGuidePage() {
   return <GuidePage guide={doubleStubGuide} id="double-stub-guide"><DoubleStubGuideContent /></GuidePage>;
+}
+
+export function DielectricLayersGuidePage() {
+  return <GuidePage guide={dielectricLayersGuide} id="dielectric-layers-guide"><DielectricLayersGuideContent /></GuidePage>;
 }

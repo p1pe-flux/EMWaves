@@ -6,7 +6,7 @@ As a teaching assistant, I started EMWaves to help students visualize transmissi
 
 That is the idea behind this project: give students a way to follow a calculation, see what each step means, and explore how changing the parameters affects the result. I hope it helps make these topics easier to understand and gives students another way to work through them outside the classroom.
 
-**EMWaves 1.1.0** includes six laboratories and six guides in English and Spanish. Desktop downloads are available from [GitHub Releases](https://github.com/p1pe-flux/EMWaves/releases).
+The development version includes seven laboratories, each with a guide in English and Spanish. Desktop downloads for released versions are available from [GitHub Releases](https://github.com/p1pe-flux/EMWaves/releases).
 
 ## How it works
 
@@ -17,6 +17,8 @@ The matching constructions start paused. **Next** animates one step, **Previous*
 The guides explain the reasoning and include interactive worked examples. Open each guide from its laboratory card on the home page or through **Read guide** inside the laboratory.
 
 The models use ideal, lossless transmission lines and reactive components. Matching is calculated at a chosen design frequency.
+
+In **Two dielectric layers**, calculate the reflection of a normally incident plane wave from two lossless layers surrounded by free space. Work from the exit face back to the entrance. The Smith chart tracks how the input impedance changes within each layer and how the same physical impedance reads against a new reference at an interface.
 
 The five matching laboratories automatically show a frequency-response plot for valid matching networks. Set the design frequency and frequency range to compare the input reflection magnitude of the calculated solutions. A numerical readout lets you inspect the reflection at any frequency within the sweep. The sweep keeps the complex load, physical line lengths, characteristic impedances, and L/C values fixed, with nondispersive lines.
 
@@ -81,7 +83,7 @@ The browser suite covers Chromium, Firefox, and WebKit, including a relocated bu
 
 ## Contact and suggestions
 
-I'd like to keep improving EMWaves through the experience of the people who use it. If you find a mistake, have a question, or think an explanation could be clearer, please write to **[p1peflux@protonmail.ch](mailto:p1peflux@protonmail.ch)**. Suggestions for improvements and ideas for teaching with it are welcome.
+If you find a mistake, have a question, or think an explanation could be clearer, please write to **[p1peflux@protonmail.ch](mailto:p1peflux@protonmail.ch)**. Suggestions for improvements and ideas for teaching with it are welcome.
 
 You can also [open an issue](https://github.com/p1pe-flux/EMWaves/issues) in this repository.
 
@@ -89,4 +91,4 @@ You can also [open an issue](https://github.com/p1pe-flux/EMWaves/issues) in thi
 
 EMWaves is licensed under the **GNU General Public License v3.0 only** (`GPL-3.0-only`). See [LICENSE](LICENSE).
 
-Copyright © 2026 p1pe-flux and EMWaves contributors.
+Copyright © 2026 p1pe-flux.

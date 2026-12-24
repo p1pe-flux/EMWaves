@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { guideForLaboratory } from '../content/guides';
 import { useI18n } from '../i18n';
 import '../styles/landing.css';
 
@@ -49,10 +50,20 @@ function SmithIllustration() {
   );
 }
 
-type SchematicKind = 'single-stub' | 'series-stub' | 'lc-matching' | 'double-stub' | 'quarter-wave';
+type SchematicKind = 'single-stub' | 'series-stub' | 'lc-matching' | 'double-stub' | 'quarter-wave' | 'dielectric-layers';
 
 function LineSchematic({ kind }: { kind: SchematicKind }) {
   const { t } = useI18n();
+  if (kind === 'dielectric-layers') return (
+    <svg className="landing-schematic" data-schematic-kind={kind} viewBox="0 0 300 134" fill="none" aria-hidden="true">
+      <rect className="landing-schematic__layer--2" x="88" y="22" width="52" height="88" />
+      <rect className="landing-schematic__layer--3" x="140" y="22" width="76" height="88" />
+      <path className="landing-schematic__line" d="M88 22v88m52-88v88m76-88v88" />
+      <path className="landing-schematic__stub" d="M18 58h57m-9-6 9 6-9 6M227 58h49m-9-6 9 6-9 6" />
+      <text className="landing-schematic__math" x="114" y="70" textAnchor="middle">η₂</text>
+      <text className="landing-schematic__math" x="178" y="70" textAnchor="middle">η₃</text>
+    </svg>
+  );
   const stubs = kind === 'single-stub' ? [151] : kind === 'double-stub' ? [115, 191] : [];
 
   return (
@@ -104,6 +115,7 @@ export function LabLanding() {
     { slug: 'lc-matching', title: t('LC Matching', 'Adaptación con L y C'), schematic: 'lc-matching' },
     { slug: 'quarter-wave-transformer', title: t('Quarter-Wave Transformer', 'Transformador de cuarto de onda'), schematic: 'quarter-wave' },
     { slug: 'double-stub-matching', title: t('Double-Stub Matching', 'Adaptación con dos stubs'), schematic: 'double-stub' },
+    { slug: 'dielectric-layers', title: t('Two dielectric layers', 'Dos capas dieléctricas'), schematic: 'dielectric-layers' },
   ];
   return (
     <section className="landing-page" aria-labelledby="landing-title">
@@ -112,14 +124,18 @@ export function LabLanding() {
         <div className="landing-hero-illustration"><SmithIllustration /></div>
       </div>
       <div className="landing-labs">
-        {laboratories.map((laboratory, index) => <article className="landing-lab-card landing-lab-card--available" key={laboratory.slug}>
-          <span className="landing-lab-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-          <h2><a className="landing-lab-link" href={`#/labs/${laboratory.slug}`} title={t('Open lab', 'Abrir laboratorio')}>
-            <span>{laboratory.title}</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12H19M13 6L19 12L13 18" /></svg>
-          </a></h2>
-          <div className="landing-lab-illustration">{laboratory.schematic ? <LineSchematic kind={laboratory.schematic} /> : <SmithIllustration />}</div>
-          <div className="landing-card-actions"><a className="landing-read-guide" href={`#/guides/${laboratory.slug}`}>{t('Read guide', 'Leer guía')}</a></div>
-        </article>)}
+        {laboratories.map((laboratory, index) => {
+          const href = `#/labs/${laboratory.slug}`;
+          const guide = guideForLaboratory(href);
+          return <article className="landing-lab-card landing-lab-card--available" key={laboratory.slug}>
+            <span className="landing-lab-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <h2><a className="landing-lab-link" href={href} title={t('Open lab', 'Abrir laboratorio')}>
+              <span>{laboratory.title}</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12H19M13 6L19 12L13 18" /></svg>
+            </a></h2>
+            <div className="landing-lab-illustration">{laboratory.schematic ? <LineSchematic kind={laboratory.schematic} /> : <SmithIllustration />}</div>
+            {guide && <div className="landing-card-actions"><a className="landing-read-guide" href={guide.href}>{t('Read guide', 'Leer guía')}</a></div>}
+          </article>;
+        })}
       </div>
     </section>
   );

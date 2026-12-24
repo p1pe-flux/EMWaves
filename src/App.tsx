@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { LabLanding } from './components/LabLanding';
+import { dielectricLayersGuide, guideForLaboratory } from './content/guides';
 import { useI18n } from './i18n';
 import { RouteErrorBoundary } from './components/RouteErrorBoundary';
 
@@ -9,6 +10,7 @@ const SeriesStubMatching = lazy(() => import('./labs/SeriesStubMatching'));
 const LCMatching = lazy(() => import('./labs/LCMatching'));
 const QuarterWaveTransformer = lazy(() => import('./labs/QuarterWaveTransformer'));
 const DoubleStubMatching = lazy(() => import('./labs/DoubleStubMatching'));
+const DielectricLayers = lazy(() => import('./labs/DielectricLayers'));
 const GuidesLanding = lazy(() => import('./components/LabGuides').then((module) => ({ default: module.GuidesLanding })));
 const SmithGuidePage = lazy(() => import('./components/SmithGuidePage').then((module) => ({ default: module.SmithGuidePage })));
 const SingleStubGuidePage = lazy(() => import('./components/LabGuides').then((module) => ({ default: module.SingleStubGuidePage })));
@@ -16,8 +18,34 @@ const SeriesStubGuidePage = lazy(() => import('./components/LabGuides').then((mo
 const LCMatchingGuidePage = lazy(() => import('./components/LabGuides').then((module) => ({ default: module.LCMatchingGuidePage })));
 const QuarterWaveGuidePage = lazy(() => import('./components/LabGuides').then((module) => ({ default: module.QuarterWaveGuidePage })));
 const DoubleStubGuidePage = lazy(() => import('./components/LabGuides').then((module) => ({ default: module.DoubleStubGuidePage })));
+const DielectricLayersGuidePage = lazy(() => import('./components/LabGuides').then((module) => ({ default: module.DielectricLayersGuidePage })));
 
-type Page = 'laboratories' | 'smith-introduction' | 'single-stub' | 'series-stub' | 'lc-matching' | 'quarter-wave' | 'double-stub' | 'guides' | 'smith-guide' | 'single-stub-guide' | 'series-stub-guide' | 'lc-matching-guide' | 'quarter-wave-guide' | 'double-stub-guide';
+const laboratories = {
+  'smith-introduction': SmithIntroduction,
+  'single-stub': SingleStubMatching,
+  'series-stub': SeriesStubMatching,
+  'lc-matching': LCMatching,
+  'quarter-wave': QuarterWaveTransformer,
+  'double-stub': DoubleStubMatching,
+  'dielectric-layers': DielectricLayers,
+};
+
+const guidePages = {
+  guides: GuidesLanding,
+  'smith-guide': SmithGuidePage,
+  'single-stub-guide': SingleStubGuidePage,
+  'series-stub-guide': SeriesStubGuidePage,
+  'lc-matching-guide': LCMatchingGuidePage,
+  'quarter-wave-guide': QuarterWaveGuidePage,
+  'double-stub-guide': DoubleStubGuidePage,
+  'dielectric-layers-guide': DielectricLayersGuidePage,
+};
+
+type Page = keyof typeof laboratories | keyof typeof guidePages | 'laboratories';
+
+function isGuidePage(page: Page): page is keyof typeof guidePages {
+  return Object.hasOwn(guidePages, page);
+}
 
 const pageTitles: Record<Page, readonly [string, string]> = {
   laboratories: ['Interactive Electromagnetics Laboratories', 'Laboratorios interactivos de electromagnetismo'],
@@ -27,6 +55,7 @@ const pageTitles: Record<Page, readonly [string, string]> = {
   'lc-matching': ['LC Matching', 'Adaptación con L y C'],
   'quarter-wave': ['Quarter-Wave Transformer', 'Transformador de cuarto de onda'],
   'double-stub': ['Double-Stub Matching', 'Adaptación con dos stubs'],
+  'dielectric-layers': ['Two dielectric layers', 'Dos capas dieléctricas'],
   guides: ['Guides', 'Guías'],
   'smith-guide': ['Introduction to Smith Chart Guide', 'Guía del diagrama de Smith'],
   'single-stub-guide': ['Single-Stub Matching Guide', 'Guía de adaptación con un stub'],
@@ -34,6 +63,7 @@ const pageTitles: Record<Page, readonly [string, string]> = {
   'lc-matching-guide': ['LC Matching Guide', 'Guía de adaptación con L y C'],
   'quarter-wave-guide': ['Quarter-Wave Transformer Guide', 'Guía del transformador de cuarto de onda'],
   'double-stub-guide': ['Double-Stub Matching Guide', 'Guía de adaptación con dos stubs'],
+  'dielectric-layers-guide': ['Two dielectric layers guide', 'Guía de dos capas dieléctricas'],
 };
 
 const routes: Record<Exclude<Page, 'laboratories'>, string> = {
@@ -43,6 +73,7 @@ const routes: Record<Exclude<Page, 'laboratories'>, string> = {
   'lc-matching': '#/labs/lc-matching',
   'quarter-wave': '#/labs/quarter-wave-transformer',
   'double-stub': '#/labs/double-stub-matching',
+  'dielectric-layers': dielectricLayersGuide.labHref,
   guides: '#/guides',
   'smith-guide': '#/guides/introduction-to-smith-chart',
   'single-stub-guide': '#/guides/single-stub-matching',
@@ -50,6 +81,7 @@ const routes: Record<Exclude<Page, 'laboratories'>, string> = {
   'lc-matching-guide': '#/guides/lc-matching',
   'quarter-wave-guide': '#/guides/quarter-wave-transformer',
   'double-stub-guide': '#/guides/double-stub-matching',
+  'dielectric-layers-guide': dielectricLayersGuide.href,
 };
 
 export function pageForHash(hash: string): Page {
@@ -67,14 +99,10 @@ function currentPage(): Page {
 export default function App() {
   const { locale, setLocale, t } = useI18n();
   const [page, setPage] = useState(currentPage);
-  const isGuidesPage = page === 'guides' || page === 'smith-guide' || page === 'single-stub-guide' || page === 'series-stub-guide' || page === 'lc-matching-guide' || page === 'quarter-wave-guide' || page === 'double-stub-guide';
-  const isSingleStub = page === 'single-stub';
-  const isSeriesStub = page === 'series-stub';
-  const isLCMatching = page === 'lc-matching';
-  const isQuarterWave = page === 'quarter-wave';
-  const isDoubleStub = page === 'double-stub';
-  const guideHref = isDoubleStub ? '#/guides/double-stub-matching' : isQuarterWave ? '#/guides/quarter-wave-transformer' : isLCMatching ? '#/guides/lc-matching' : isSeriesStub ? '#/guides/series-stub-matching' : isSingleStub ? '#/guides/single-stub-matching' : '#/guides/introduction-to-smith-chart';
-  const labTitle = isDoubleStub ? t('Double-Stub Matching', 'Adaptación con dos stubs') : isQuarterWave ? t('Quarter-Wave Transformer', 'Transformador de cuarto de onda') : isLCMatching ? t('LC Matching', 'Adaptación con L y C') : isSeriesStub ? t('Series-Stub Matching', 'Adaptación con un stub en serie') : isSingleStub ? t('Single-Stub Matching', 'Adaptación con un stub') : t('Introduction to Smith Chart', 'Introducción al diagrama de Smith');
+  const isGuide = isGuidePage(page);
+  const Guide = isGuide ? guidePages[page] : null;
+  const Laboratory = page === 'laboratories' || isGuide ? null : laboratories[page];
+  const guide = page === 'laboratories' ? undefined : guideForLaboratory(routes[page]);
   const main = useRef<HTMLElement>(null);
   const previousPage = useRef(page);
   const pageMotion = useRef<Animation | null>(null);
@@ -129,23 +157,23 @@ export default function App() {
 
       <main id="main-content" ref={main} tabIndex={-1} className={page === 'laboratories' ? 'catalog-main' : 'lab-main'}>
         <RouteErrorBoundary key={page}>
-        {page === 'laboratories' ? <LabLanding /> : isGuidesPage ? (
+        {page === 'laboratories' ? <LabLanding /> : Guide ? (
           <Suspense fallback={<p className="muted" role="status">{t('Loading guide…', 'Cargando guía…')}</p>}>
-            {page === 'guides' ? <GuidesLanding /> : page === 'double-stub-guide' ? <DoubleStubGuidePage /> : page === 'quarter-wave-guide' ? <QuarterWaveGuidePage /> : page === 'lc-matching-guide' ? <LCMatchingGuidePage /> : page === 'series-stub-guide' ? <SeriesStubGuidePage /> : page === 'single-stub-guide' ? <SingleStubGuidePage /> : <SmithGuidePage />}
+            <Guide />
           </Suspense>
         ) : (
           <>
             <div className="lab-page-heading">
               <a className="back-to-labs" href="#/"><span aria-hidden="true">←</span> {t('All laboratories', 'Todos los laboratorios')}</a>
               <div className="lab-page-title">
-                <h1>{labTitle}</h1>
-                <a className="read-guide-button" href={guideHref}>{t('Read guide', 'Leer guía')}</a>
+                <h1>{t(...pageTitles[page])}</h1>
+                {guide && <a className="read-guide-button" href={guide.href}>{t('Read guide', 'Leer guía')}</a>}
               </div>
             </div>
             <div className="lab-with-guide">
               <div className="lab-workspace">
                 <Suspense fallback={<p className="muted" role="status">{t('Loading laboratory…', 'Cargando laboratorio…')}</p>}>
-                  {isDoubleStub ? <DoubleStubMatching /> : isQuarterWave ? <QuarterWaveTransformer /> : isLCMatching ? <LCMatching /> : isSeriesStub ? <SeriesStubMatching /> : isSingleStub ? <SingleStubMatching /> : <SmithIntroduction />}
+                  {Laboratory && <Laboratory />}
                 </Suspense>
               </div>
             </div>

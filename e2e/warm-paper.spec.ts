@@ -1,15 +1,7 @@
 import { mkdir } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { expectExpandedLesson } from './lesson-layout';
-
-const laboratories = [
-  ['introduction-to-smith-chart', 'Introduction to Smith Chart', 'Introducción al diagrama de Smith'],
-  ['single-stub-matching', 'Single-Stub Matching', 'Adaptación con un stub'],
-  ['series-stub-matching', 'Series-Stub Matching', 'Adaptación con un stub en serie'],
-  ['lc-matching', 'LC Matching', 'Adaptación con L y C'],
-  ['quarter-wave-transformer', 'Quarter-Wave Transformer', 'Transformador de cuarto de onda'],
-  ['double-stub-matching', 'Double-Stub Matching', 'Adaptación con dos stubs'],
-] as const;
+import { laboratories } from './laboratories';
 
 const viewports = [
   { width: 1440, height: 1100, label: 'desktop' },
@@ -48,7 +40,7 @@ async function savePage(page: Page, name: string) {
 }
 
 for (const locale of ['es', 'en'] as const) {
-  test(`Warm Paper preserves all six ${locale} laboratories at desktop, tablet, and mobile widths`, async ({ page }) => {
+  test(`Warm Paper preserves all ${locale} laboratories at desktop, tablet, and mobile widths`, async ({ page }) => {
     test.setTimeout(90_000);
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -110,8 +102,8 @@ test('Warm Paper keeps the catalog, guide index, and full guide construction ope
     await page.setViewportSize(viewport);
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Laboratorios', level: 1, exact: true })).toBeVisible();
-    await expect(page.locator('.landing-lab-card')).toHaveCount(6);
-    await expect(page.locator('.landing-read-guide')).toHaveCount(6);
+    await expect(page.locator('.landing-lab-card')).toHaveCount(laboratories.length);
+    await expect(page.locator('.landing-read-guide')).toHaveCount(laboratories.length);
     await expect(page.locator('.landing-page').getByRole('heading', { level: 2 })).toHaveText(laboratories.map(([, , spanish]) => spanish));
     await expect(page.locator('.landing-page p')).toHaveCount(0);
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe('rgb(247, 244, 237)');
@@ -120,7 +112,7 @@ test('Warm Paper keeps the catalog, guide index, and full guide construction ope
 
     await page.goto('/#/guides');
     await expect(page.getByRole('heading', { name: 'Guías', level: 1, exact: true })).toBeVisible();
-    await expect(page.locator('.guide-entry')).toHaveCount(6);
+    await expect(page.locator('.guide-entry')).toHaveCount(laboratories.length);
     await expectNoHorizontalOverflow(page);
     if (test.info().project.name === 'chromium') await savePage(page, `guides-${viewport.label}`);
 
