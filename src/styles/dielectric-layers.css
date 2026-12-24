@@ -1,0 +1,60 @@
+.dielectric-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dielectric-fields + .dielectric-fields {
+  margin-top: 24px;
+}
+
+.dielectric-fields legend,
+.dielectric-readings h3 {
+  margin: 0 0 10px;
+  padding: 0;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.dielectric-construction .ss-construction__toolbar {
+  margin-top: 0;
+}
+
+.dielectric-readings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 20px;
+  row-gap: 4px;
+  max-width: 100%;
+}
+
+.dielectric-readings h3 {
+  width: 100%;
+  margin-bottom: 3px;
+}
+
+.dielectric-readings .formula {
+  color: var(--teal);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .dielectric-layout .parameters-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    max-width: 520px;
+  }
+
+  .dielectric-layout .panel-heading,
+  .dielectric-layout .input-error {
+    grid-column: 1 / -1;
+  }
+
+  .dielectric-fields + .dielectric-fields {
+    margin-top: 0;
+  }
+}

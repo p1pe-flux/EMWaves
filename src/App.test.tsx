@@ -368,6 +368,7 @@ describe('quarter-wave navigation and guide', () => {
 
 describe('complete bilingual route inventory', () => {
   it.each([
+    ['#/labs/dielectric-layers', 'dielectric-layers'],
     ['#/guides', 'guides'],
     ['#/guides/introduction-to-smith-chart', 'smith-guide'],
     ['#/guides/single-stub-matching', 'single-stub-guide'],

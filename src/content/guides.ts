@@ -42,4 +42,10 @@ export const doubleStubGuide = {
   labHref: '#/labs/double-stub-matching',
 } as const;
 
-export const laboratoryGuides = [smithGuide, singleStubGuide, seriesStubGuide, lcMatchingGuide, quarterWaveGuide, doubleStubGuide] as const;
+export const laboratoryGuides = [
+  smithGuide, singleStubGuide, seriesStubGuide, lcMatchingGuide, quarterWaveGuide, doubleStubGuide,
+] as const;
+
+export function guideForLaboratory(labHref: string) {
+  return laboratoryGuides.find((guide) => guide.labHref === labHref);
+}
